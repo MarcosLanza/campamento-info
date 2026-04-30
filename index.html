@@ -9,10 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- PWA BASE -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff7a00">
-
 <style>
 body{
   margin:0;
@@ -20,9 +16,9 @@ body{
   background:#000;
   color:#fff;
   overflow-x:hidden;
-  -webkit-tap-highlight-color: transparent;
 }
 
+/* FUEGO FONDO GLOBAL */
 body::before{
   content:"";
   position:fixed;
@@ -49,6 +45,7 @@ body::after{
   opacity:0.85;
 }
 
+/* PARTICULAS */
 .particles{
   position:fixed;
   inset:0;
@@ -72,17 +69,36 @@ body::after{
   100%{transform:translateY(-110vh);opacity:0;}
 }
 
+/* HERO CON VIDEO */
 .hero{
   height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+}
+
+/* overlay oscuro como antes */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
   background:
     radial-gradient(circle at center, rgba(255,120,0,0.25), transparent 60%),
-    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.92)),
-    url("principal.jpg") center/cover;
-  padding:20px;
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.92));
+  z-index:-2;
 }
 
 .hero-box{
@@ -102,6 +118,7 @@ body::after{
   text-shadow:0 0 25px rgba(255,120,0,0.6);
 }
 
+/* COUNTDOWN */
 .countdown{
   display:flex;
   justify-content:center;
@@ -122,7 +139,6 @@ body::after{
   font-size:1.5rem;
   font-weight:900;
   color:#ff7a00;
-  text-shadow:0 0 10px rgba(255,120,0,0.6);
 }
 
 section{
@@ -143,7 +159,6 @@ section{
   background:rgba(255,255,255,0.05);
   border-radius:18px;
   padding:20px;
-  backdrop-filter:blur(10px);
 }
 
 .yt-buttons{
@@ -163,11 +178,9 @@ section{
   font-weight:700;
   border-radius:15px;
   text-decoration:none;
-  transition:0.2s;
 }
 
-.yt-btn:active{transform:scale(0.98);}
-
+/* PACK */
 .pack{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -188,6 +201,7 @@ section{
   opacity:0.8;
 }
 
+/* RULES */
 .rules{
   background:rgba(255,255,255,0.05);
   padding:18px;
@@ -197,6 +211,7 @@ section{
 
 .rules li{margin-bottom:8px;}
 
+/* HYPE */
 .hype{
   text-align:center;
   padding:70px 15px;
@@ -208,28 +223,6 @@ section{
   font-size:1.3rem;
   text-shadow:0 0 25px rgba(255,120,0,0.6);
 }
-
-/* CTA FLOTTANTE */
-.cta{
-  position:fixed;
-  bottom:15px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#ff7a00;
-  color:#000;
-  padding:14px 22px;
-  border-radius:999px;
-  font-weight:800;
-  box-shadow:0 10px 30px rgba(255,120,0,0.4);
-  z-index:999;
-  text-decoration:none;
-}
-
-@media(max-width:600px){
-  .hero-box{padding:25px;}
-  .count{min-width:60px;}
-  .yt-btn{font-size:0.9rem;}
-}
 </style>
 </head>
 
@@ -238,6 +231,12 @@ section{
 <div class="particles" id="particles"></div>
 
 <header class="hero">
+
+  <!-- 🔥 VIDEO DE FONDO -->
+  <video autoplay muted loop playsinline>
+    <source src="PromoCampa2026.mp4" type="video/mp4">
+  </video>
+
   <div class="hero-box">
     <h1><img src="logo.png" style="height:40px;vertical-align:middle;margin-right:10px;"> Campamento</h1>
     <div class="elegidos">Elegidos por Su Amor</div>
@@ -263,42 +262,40 @@ section{
 <section>
   <h2 class="title">📺 YouTube</h2>
   <div class="yt-buttons">
-    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwqydLUxuadT8b6cs_YAwtLd" target="_blank">Lentas (Adoración)</a>
-    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwrM1NQ02POElqtrt3UN2k6x" target="_blank">Rápidas (Gozo)</a>
+    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwqydLUxuadT8b6cs_YAwtLd">Lentas (Adoración)</a>
+    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwrM1NQ02POElqtrt3UN2k6x">Rápidas (Gozo)</a>
   </div>
 </section>
 
 <section>
   <h2 class="title">🎒 Empacar</h2>
-   <div class="pack">
+  <div class="pack">
     <div class="item"><i class="fa-solid fa-book"></i> Biblia y cuaderno<br><small>Para apuntar lo que Dios hable</small></div>
     <div class="item"><i class="fa-solid fa-shirt"></i> Ropa cómoda<br><small>Al menos 3 cambios</small></div>
     <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<br><small>Noche especial del campamento</small></div>
     <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<br><small>Para actividades</small></div>
-    <div class="item"><i class="fa-solid fa-soap"></i> Artículos de higiene<br><small>Uso diario personal</small></div>
-    <div class="item"><i class="fa-solid fa-moon"></i> Cobija / sleeping<br><small>Las noches pueden ser frías</small></div>
-    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador y repelente<br><small>Protección solar e insectos</small></div>
-    <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<br><small>Hidratación constante</small></div>
+    <div class="item"><i class="fa-solid fa-soap"></i> Higiene personal<br><small>Uso diario</small></div>
+    <div class="item"><i class="fa-solid fa-moon"></i> Cobija / sleeping<br><small>Noches frías</small></div>
+    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador y repelente<br><small>Protección</small></div>
+    <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<br><small>Hidratación</small></div>
   </div>
 </section>
 
 <section>
   <h2 class="title">📜 Reglamento</h2>
   <div class="rules">
-    <p>¡Disfrutar y disponer el corazón!</p>
-    <p>Respetar a los líderes / expositores cuando están hablando y/o brinden instrucciones</p>
-    <p>Respetar a los demás campistas y cuidar su integridad durante las actividades.</p>
-    <p>Prohibidos los insultos, peleas, discusiones, ofensas y malas palabras durante el campamento.</p>
-    <p>Respetar la propiedad e instalaciones del campamento Nehemías</p>
-    <p>No se permite cualquier tipo de discriminación, burla o broma pesada contra los demás campistas</p>
-    <p>Respetar los horarios establecidos de descanso y alimentación</p>
-    <p>Prohibido alcohol, tabaco y vaporizadores (expulsión inmediata)</p>
-    <p>Prohibido uso de objetos peligrosos</p>
-    <p>Celular solo en tiempos libres</p>
-    <p>No ingresar a habitaciones ajenas</p>
-    <p>Mantener limpieza en habitaciones y baños</p>
-    <p>No salir del campamento</p>
-    <p>El incumplimiento puede causar expulsión</p>
+    <ul>
+      <li>Disfrutar y disponer el corazón</li>
+      <li>Respeto a líderes y campistas</li>
+      <li>No insultos ni peleas</li>
+      <li>Prohibido alcohol, vapeo y tabaco</li>
+      <li>Celular solo en tiempos libres</li>
+      <li>No ingresar a habitaciones ajenas</li>
+      <li>Respetar horarios</li>
+      <li>Mantener limpieza</li>
+      <li>No salir del campamento</li>
+      <li>Expulsión por incumplimiento</li>
+    </ul>
   </div>
 </section>
 
@@ -306,7 +303,6 @@ section{
   <h2>No es un campamento más...</h2>
   <div class="hype-box">Elegidos por Su Amor</div>
 </section>
-
 
 <script>
 const t = new Date("May 8, 2026 08:00:00").getTime();
