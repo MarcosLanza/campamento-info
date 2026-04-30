@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>Campamento Elegidos por Su Amor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 20% 90%, rgba(255,70,0,0.35), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(255,160,0,0.25), transparent 55%),
+    radial-gradient(circle at 80% 95%, rgba(255,0,0,0.25), transparent 50%);
+  filter: blur(35px);
+  animation: fuegoBase 3s infinite alternate ease-in-out;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 30% 100%, rgba(255,120,0,0.35), transparent 40%),
+    radial-gradient(circle at 70% 100%, rgba(255,40,0,0.25), transparent 45%);
+  filter: blur(25px);
+  animation: fuegoFlame 1.8s infinite alternate ease-in-out;
+  opacity:0.8;
+}
+
+.particles{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+.particles span{
+  position:absolute;
+  bottom:-10px;
+  width:4px;
+  height:4px;
+  background:rgba(255,140,0,0.9);
+  border-radius:50%;
+  animation: rise linear infinite;
+}
+
+@keyframes rise{
+  0%{transform:translateY(0);opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at center, rgba(255,120,0,0.25), transparent 60%),
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+    url("img/principal.jpg") center/cover;
+}
+
+.hero-box{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  padding:50px;
+  border-radius:25px;
+}
+
+.elegidos{
+  font-size:4.5rem;
+  font-family:'Playfair Display';
+  color:#ff7a00;
+  text-shadow:0 0 25px rgba(255,120,0,0.6);
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:25px;
+}
+
+.count{
+  background:rgba(255,255,255,0.08);
+  padding:14px;
+  border-radius:12px;
+  min-width:70px;
+  box-shadow:0 0 20px rgba(255,120,0,0.3);
+}
+
+.count span{
+  font-size:1.6rem;
+  font-weight:900;
+  color:#ff7a00;
+}
+
+section{
+  padding:80px 20px;
+  max-width:1100px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+.title{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:35px;
+}
+
+.yt-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  align-items:center;
+}
+
+.yt-btn{
+  width:100%;
+  max-width:500px;
+  padding:18px;
+  text-align:center;
+  background:linear-gradient(135deg,#ff0000,#b30000);
+  color:white;
+  font-weight:700;
+  border-radius:15px;
+  text-decoration:none;
+}
+
+.pack{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.item{
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+}
+
+.item i{color:#ff7a00;margin-right:8px;}
+
+.info{
+  font-size:13px;
+  margin-top:8px;
+  opacity:0.8;
+}
+
+.rules{
+  background:rgba(255,255,255,0.05);
+  padding:25px;
+  border-radius:15px;
+  line-height:1.6;
+}
+
+.rules li{margin-bottom:10px;}
+
+.hype{
+  text-align:center;
+  padding:100px 20px;
+}
+
+.hype-box{
+  margin-top:25px;
+  color:#ff7a00;
+  font-size:1.5rem;
+  text-shadow:0 0 25px rgba(255,120,0,0.6);
+}
+
+.icon{color:#ff7a00;margin-right:8px;}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<header class="hero">
+  <div class="hero-box">
+    <h1><img src="logo.png" alt="logo" style="height:40px;vertical-align:middle;margin-right:10px;"> Campamento</h1>
+    <div class="elegidos">Elegidos por Su Amor</div>
+    <p><i class="fa-solid fa-calendar"></i> 8, 9 y 10 de Mayo</p>
+
+    <div class="countdown">
+      <div class="count"><span id="d">0</span><br>Días</div>
+      <div class="count"><span id="h">0</span><br>Horas</div>
+      <div class="count"><span id="m">0</span><br>Min</div>
+      <div class="count"><span id="s">0</span><br>Seg</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2 class="title"><i class="fa-brands fa-spotify icon"></i> Playlist Spotify</h2>
+  <iframe width="100%" height="380" style="border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6)"
+  src="https://open.spotify.com/embed/playlist/692jkYD1noZgcwW2pKOHmE" allow="encrypted-media"></iframe>
+</section>
+
+<section>
+  <h2 class="title"><i class="fa-brands fa-youtube icon"></i> Playlist YouTube</h2>
+  <div class="yt-buttons">
+    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwqydLUxuadT8b6cs_YAwtLd" target="_blank">Lentas (Adoración)</a>
+    <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwrM1NQ02POElqtrt3UN2k6x" target="_blank">Rápidas (Gozo)</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="title"><i class="fa-solid fa-bag-shopping icon"></i> ¿Qué empacar?</h2>
+  <div class="pack">
+    <div class="item"><i class="fa-solid fa-book"></i> Biblia y cuaderno<div class="info">Para lo que Dios hable</div></div>
+    <div class="item"><i class="fa-solid fa-shirt"></i> Ropa cómoda<div class="info">3 cambios mínimo</div></div>
+    <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<div class="info">Noche especial</div></div>
+    <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<div class="info">Actividad y descanso</div></div>
+    <div class="item"><i class="fa-solid fa-soap"></i> Higiene personal<div class="info">Básicos diarios</div></div>
+    <div class="item"><i class="fa-solid fa-moon"></i> Sleeping/cobija<div class="info">Noches frías</div></div>
+    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador/repelente<div class="info">Protección</div></div>
+    <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<div class="info">Hidratación</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="title"><i class="fa-solid fa-gavel icon"></i> Reglamento</h2>
+  <div class="rules">
+    <ul>
+      <li>Disfrutar y disponer el corazón</li>
+      <li>Respeto a líderes y campistas</li>
+      <li>No insultos ni peleas</li>
+      <li>Prohibido alcohol, vapeo y tabaco</li>
+      <li>Uso de celular solo en tiempos libres</li>
+      <li>No ingresar a habitaciones ajenas</li>
+      <li>Respetar horarios de comida y descanso</li>
+      <li>Mantener limpieza en todo momento</li>
+      <li>No salir del campamento</li>
+      <li>Incumplimiento puede causar expulsión</li>
+    </ul>
+  </div>
+</section>
+
+<section class="hype">
+  <h2>No es un campamento más...</h2>
+  <p>3 días que pueden cambiar tu vida</p>
+  <div class="hype-box">Elegidos por Su Amor</div>
+</section>
+
+<script>
+const t = new Date("May 8, 2026 08:00:00").getTime();
+setInterval(()=>{
+  let n = new Date().getTime();
+  let d = t-n;
+  document.getElementById("d").innerText = Math.floor(d/(1000*60*60*24));
+  document.getElementById("h").innerText = Math.floor((d/(1000*60*60))%24);
+  document.getElementById("m").innerText = Math.floor((d/(1000*60))%60);
+  document.getElementById("s").innerText = Math.floor((d/1000)%60);
+},1000);
+
+const c=document.getElementById("particles");
+for(let i=0;i<60;i++){
+  let s=document.createElement("span");
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(Math.random()*5+4)+"s";
+  s.style.width=(Math.random()*4+2)+"px";
+  s.style.height=s.style.width;
+  s.style.animationDelay=Math.random()*5+"s";
+  c.appendChild(s);
+}
+</script>
+
+</body>
+</html>
