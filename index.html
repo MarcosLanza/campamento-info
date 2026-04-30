@@ -9,6 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+<!-- PWA BASE -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff7a00">
+
 <style>
 body{
   margin:0;
@@ -16,6 +20,7 @@ body{
   background:#000;
   color:#fff;
   overflow-x:hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body::before{
@@ -41,7 +46,7 @@ body::after{
     radial-gradient(circle at 70% 100%, rgba(255,40,0,0.25), transparent 45%);
   filter: blur(25px);
   animation: fuegoFlame 1.8s infinite alternate ease-in-out;
-  opacity:0.8;
+  opacity:0.85;
 }
 
 .particles{
@@ -75,19 +80,23 @@ body::after{
   text-align:center;
   background:
     radial-gradient(circle at center, rgba(255,120,0,0.25), transparent 60%),
-    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.92)),
     url("principal.jpg") center/cover;
+  padding:20px;
 }
 
 .hero-box{
-  background:rgba(255,255,255,0.05);
-  backdrop-filter:blur(15px);
-  padding:50px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  padding:40px;
   border-radius:25px;
+  width:100%;
+  max-width:900px;
+  box-shadow:0 0 40px rgba(255,120,0,0.15);
 }
 
 .elegidos{
-  font-size:4.5rem;
+  font-size:clamp(2rem,6vw,4.5rem);
   font-family:'Playfair Display';
   color:#ff7a00;
   text-shadow:0 0 25px rgba(255,120,0,0.6);
@@ -96,26 +105,28 @@ body::after{
 .countdown{
   display:flex;
   justify-content:center;
-  gap:12px;
-  margin-top:25px;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
 }
 
 .count{
   background:rgba(255,255,255,0.08);
-  padding:14px;
-  border-radius:12px;
+  padding:12px;
+  border-radius:14px;
   min-width:70px;
   box-shadow:0 0 20px rgba(255,120,0,0.3);
 }
 
 .count span{
-  font-size:1.6rem;
+  font-size:1.5rem;
   font-weight:900;
   color:#ff7a00;
+  text-shadow:0 0 10px rgba(255,120,0,0.6);
 }
 
 section{
-  padding:80px 20px;
+  padding:60px 15px;
   max-width:1100px;
   margin:auto;
   position:relative;
@@ -124,71 +135,101 @@ section{
 
 .title{
   text-align:center;
-  font-size:2rem;
-  margin-bottom:35px;
+  font-size:clamp(1.3rem,4vw,2rem);
+  margin-bottom:25px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:18px;
+  padding:20px;
+  backdrop-filter:blur(10px);
 }
 
 .yt-buttons{
   display:flex;
   flex-direction:column;
-  gap:15px;
+  gap:12px;
   align-items:center;
 }
 
 .yt-btn{
   width:100%;
   max-width:500px;
-  padding:18px;
+  padding:16px;
   text-align:center;
   background:linear-gradient(135deg,#ff0000,#b30000);
   color:white;
   font-weight:700;
   border-radius:15px;
   text-decoration:none;
+  transition:0.2s;
 }
+
+.yt-btn:active{transform:scale(0.98);}
 
 .pack{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
 }
 
 .item{
-  padding:20px;
+  padding:18px;
   border-radius:15px;
   background:rgba(255,255,255,0.05);
 }
 
-.item i{color:#ff7a00;margin-right:8px;}
+.item i{color:#ff7a00;margin-right:6px;}
 
 .info{
-  font-size:13px;
-  margin-top:8px;
+  font-size:12px;
+  margin-top:6px;
   opacity:0.8;
 }
 
 .rules{
   background:rgba(255,255,255,0.05);
-  padding:25px;
+  padding:18px;
   border-radius:15px;
   line-height:1.6;
 }
 
-.rules li{margin-bottom:10px;}
+.rules li{margin-bottom:8px;}
 
 .hype{
   text-align:center;
-  padding:100px 20px;
+  padding:70px 15px;
 }
 
 .hype-box{
-  margin-top:25px;
+  margin-top:20px;
   color:#ff7a00;
-  font-size:1.5rem;
+  font-size:1.3rem;
   text-shadow:0 0 25px rgba(255,120,0,0.6);
 }
 
-.icon{color:#ff7a00;margin-right:8px;}
+/* CTA FLOTTANTE */
+.cta{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff7a00;
+  color:#000;
+  padding:14px 22px;
+  border-radius:999px;
+  font-weight:800;
+  box-shadow:0 10px 30px rgba(255,120,0,0.4);
+  z-index:999;
+  text-decoration:none;
+}
+
+@media(max-width:600px){
+  .hero-box{padding:25px;}
+  .count{min-width:60px;}
+  .yt-btn{font-size:0.9rem;}
+}
 </style>
 </head>
 
@@ -198,7 +239,7 @@ section{
 
 <header class="hero">
   <div class="hero-box">
-    <h1><img src="logo.png" alt="logo" style="height:40px;vertical-align:middle;margin-right:10px;"> Campamento</h1>
+    <h1><img src="logo.png" style="height:40px;vertical-align:middle;margin-right:10px;"> Campamento</h1>
     <div class="elegidos">Elegidos por Su Amor</div>
     <p><i class="fa-solid fa-calendar"></i> 8, 9 y 10 de Mayo</p>
 
@@ -212,13 +253,15 @@ section{
 </header>
 
 <section>
-  <h2 class="title"><i class="fa-brands fa-spotify icon"></i> Playlist Spotify</h2>
-  <iframe width="100%" height="380" style="border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6)"
-  src="https://open.spotify.com/embed/playlist/692jkYD1noZgcwW2pKOHmE" allow="encrypted-media"></iframe>
+  <h2 class="title">🎧 Spotify</h2>
+  <div class="card">
+  <iframe width="100%" height="380" style="border-radius:15px"
+  src="https://open.spotify.com/embed/playlist/692jkYD1noZgcwW2pKOHmE"></iframe>
+  </div>
 </section>
 
 <section>
-  <h2 class="title"><i class="fa-brands fa-youtube icon"></i> Playlist YouTube</h2>
+  <h2 class="title">📺 YouTube</h2>
   <div class="yt-buttons">
     <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwqydLUxuadT8b6cs_YAwtLd" target="_blank">Lentas (Adoración)</a>
     <a class="yt-btn" href="https://music.youtube.com/playlist?list=PLeRRgQarQRwrM1NQ02POElqtrt3UN2k6x" target="_blank">Rápidas (Gozo)</a>
@@ -226,42 +269,44 @@ section{
 </section>
 
 <section>
-  <h2 class="title"><i class="fa-solid fa-bag-shopping icon"></i> ¿Qué empacar?</h2>
-  <div class="pack">
-    <div class="item"><i class="fa-solid fa-book"></i> Biblia y cuaderno<div class="info">Para lo que Dios hable</div></div>
-    <div class="item"><i class="fa-solid fa-shirt"></i> Ropa cómoda<div class="info">3 cambios mínimo</div></div>
-    <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<div class="info">Noche especial</div></div>
-    <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<div class="info">Actividad y descanso</div></div>
-    <div class="item"><i class="fa-solid fa-soap"></i> Higiene personal<div class="info">Básicos diarios</div></div>
-    <div class="item"><i class="fa-solid fa-moon"></i> Sleeping/cobija<div class="info">Noches frías</div></div>
-    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador/repelente<div class="info">Protección</div></div>
-    <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<div class="info">Hidratación</div></div>
+  <h2 class="title">🎒 Empacar</h2>
+   <div class="pack">
+    <div class="item"><i class="fa-solid fa-book"></i> Biblia y cuaderno<br><small>Para apuntar lo que Dios hable</small></div>
+    <div class="item"><i class="fa-solid fa-shirt"></i> Ropa cómoda<br><small>Al menos 3 cambios</small></div>
+    <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<br><small>Noche especial del campamento</small></div>
+    <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<br><small>Para actividades</small></div>
+    <div class="item"><i class="fa-solid fa-soap"></i> Artículos de higiene<br><small>Uso diario personal</small></div>
+    <div class="item"><i class="fa-solid fa-moon"></i> Cobija / sleeping<br><small>Las noches pueden ser frías</small></div>
+    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador y repelente<br><small>Protección solar e insectos</small></div>
+    <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<br><small>Hidratación constante</small></div>
   </div>
 </section>
 
 <section>
-  <h2 class="title"><i class="fa-solid fa-gavel icon"></i> Reglamento</h2>
+  <h2 class="title">📜 Reglamento</h2>
   <div class="rules">
-    <ul>
-      <li>Disfrutar y disponer el corazón</li>
-      <li>Respeto a líderes y campistas</li>
-      <li>No insultos ni peleas</li>
-      <li>Prohibido alcohol, vapeo y tabaco</li>
-      <li>Uso de celular solo en tiempos libres</li>
-      <li>No ingresar a habitaciones ajenas</li>
-      <li>Respetar horarios de comida y descanso</li>
-      <li>Mantener limpieza en todo momento</li>
-      <li>No salir del campamento</li>
-      <li>Incumplimiento puede causar expulsión</li>
-    </ul>
+    <p>¡Disfrutar y disponer el corazón!</p>
+    <p>Respetar a los líderes / expositores cuando están hablando y/o brinden instrucciones</p>
+    <p>Respetar a los demás campistas y cuidar su integridad durante las actividades.</p>
+    <p>Prohibidos los insultos, peleas, discusiones, ofensas y malas palabras durante el campamento.</p>
+    <p>Respetar la propiedad e instalaciones del campamento Nehemías</p>
+    <p>No se permite cualquier tipo de discriminación, burla o broma pesada contra los demás campistas</p>
+    <p>Respetar los horarios establecidos de descanso y alimentación</p>
+    <p>Prohibido alcohol, tabaco y vaporizadores (expulsión inmediata)</p>
+    <p>Prohibido uso de objetos peligrosos</p>
+    <p>Celular solo en tiempos libres</p>
+    <p>No ingresar a habitaciones ajenas</p>
+    <p>Mantener limpieza en habitaciones y baños</p>
+    <p>No salir del campamento</p>
+    <p>El incumplimiento puede causar expulsión</p>
   </div>
 </section>
 
 <section class="hype">
   <h2>No es un campamento más...</h2>
-  <p>3 días que pueden cambiar tu vida</p>
   <div class="hype-box">Elegidos por Su Amor</div>
 </section>
+
 
 <script>
 const t = new Date("May 8, 2026 08:00:00").getTime();
@@ -275,13 +320,10 @@ setInterval(()=>{
 },1000);
 
 const c=document.getElementById("particles");
-for(let i=0;i<60;i++){
+for(let i=0;i<50;i++){
   let s=document.createElement("span");
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(Math.random()*5+4)+"s";
-  s.style.width=(Math.random()*4+2)+"px";
-  s.style.height=s.style.width;
-  s.style.animationDelay=Math.random()*5+"s";
   c.appendChild(s);
 }
 </script>
