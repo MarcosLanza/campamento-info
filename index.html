@@ -69,7 +69,7 @@ body::after{
   100%{transform:translateY(-110vh);opacity:0;}
 }
 
-/* HERO CON VIDEO */
+/* HERO VIDEO */
 .hero{
   height:100vh;
   display:flex;
@@ -80,17 +80,18 @@ body::after{
   overflow:hidden;
 }
 
+/* VIDEO MEJORADO (FULL COVER REAL) */
 .hero video{
   position:absolute;
-  top:0;
-  left:0;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
   z-index:-3;
+  filter:brightness(0.6) contrast(1.1);
 }
 
-/* overlay oscuro como antes */
+/* overlay oscuro */
 .hero::after{
   content:"";
   position:absolute;
@@ -141,6 +142,7 @@ body::after{
   color:#ff7a00;
 }
 
+/* SECCIONES */
 section{
   padding:60px 15px;
   max-width:1100px;
@@ -161,6 +163,7 @@ section{
   padding:20px;
 }
 
+/* YOUTUBE */
 .yt-buttons{
   display:flex;
   flex-direction:column;
@@ -232,13 +235,17 @@ section{
 
 <header class="hero">
 
-  <!-- 🔥 VIDEO DE FONDO -->
+  <!-- 🔥 VIDEO PRINCIPAL -->
   <video autoplay muted loop playsinline>
     <source src="PromoCampa2026.mp4" type="video/mp4">
   </video>
 
   <div class="hero-box">
-    <h1><img src="logo.png" style="height:40px;vertical-align:middle;margin-right:10px;"> Campamento</h1>
+    <h1>
+      <img src="logo.png" style="height:40px;vertical-align:middle;margin-right:10px;">
+      Campamento
+    </h1>
+
     <div class="elegidos">Elegidos por Su Amor</div>
     <p><i class="fa-solid fa-calendar"></i> 8, 9 y 10 de Mayo</p>
 
@@ -254,8 +261,8 @@ section{
 <section>
   <h2 class="title">🎧 Spotify</h2>
   <div class="card">
-  <iframe width="100%" height="380" style="border-radius:15px"
-  src="https://open.spotify.com/embed/playlist/692jkYD1noZgcwW2pKOHmE"></iframe>
+    <iframe width="100%" height="380" style="border-radius:15px"
+    src="https://open.spotify.com/embed/playlist/692jkYD1noZgcwW2pKOHmE"></iframe>
   </div>
 </section>
 
@@ -272,11 +279,11 @@ section{
   <div class="pack">
     <div class="item"><i class="fa-solid fa-book"></i> Biblia y cuaderno<br><small>Para apuntar lo que Dios hable</small></div>
     <div class="item"><i class="fa-solid fa-shirt"></i> Ropa cómoda<br><small>Al menos 3 cambios</small></div>
-    <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<br><small>Noche especial del campamento</small></div>
-    <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<br><small>Para actividades</small></div>
+    <div class="item"><i class="fa-solid fa-user-tie"></i> Ropa de gala<br><small>Noche especial</small></div>
+    <div class="item"><i class="fa-solid fa-shoe-prints"></i> Zapatos cómodos<br><small>Actividades</small></div>
     <div class="item"><i class="fa-solid fa-soap"></i> Higiene personal<br><small>Uso diario</small></div>
     <div class="item"><i class="fa-solid fa-moon"></i> Cobija / sleeping<br><small>Noches frías</small></div>
-    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador y repelente<br><small>Protección</small></div>
+    <div class="item"><i class="fa-solid fa-sun"></i> Bloqueador / repelente<br><small>Protección</small></div>
     <div class="item"><i class="fa-solid fa-bottle-water"></i> Botella de agua<br><small>Hidratación</small></div>
   </div>
 </section>
@@ -286,12 +293,11 @@ section{
   <div class="rules">
     <ul>
       <li>Disfrutar y disponer el corazón</li>
-      <li>Respeto a líderes y campistas</li>
+      <li>Respeto a líderes</li>
       <li>No insultos ni peleas</li>
-      <li>Prohibido alcohol, vapeo y tabaco</li>
+      <li>Prohibido alcohol y vapeo</li>
       <li>Celular solo en tiempos libres</li>
       <li>No ingresar a habitaciones ajenas</li>
-      <li>Respetar horarios</li>
       <li>Mantener limpieza</li>
       <li>No salir del campamento</li>
       <li>Expulsión por incumplimiento</li>
@@ -306,9 +312,11 @@ section{
 
 <script>
 const t = new Date("May 8, 2026 08:00:00").getTime();
+
 setInterval(()=>{
   let n = new Date().getTime();
   let d = t-n;
+
   document.getElementById("d").innerText = Math.floor(d/(1000*60*60*24));
   document.getElementById("h").innerText = Math.floor((d/(1000*60*60))%24);
   document.getElementById("m").innerText = Math.floor((d/(1000*60))%60);
@@ -316,7 +324,7 @@ setInterval(()=>{
 },1000);
 
 const c=document.getElementById("particles");
-for(let i=0;i<50;i++){
+for(let i=0;i<60;i++){
   let s=document.createElement("span");
   s.style.left=Math.random()*100+"%";
   s.style.animationDuration=(Math.random()*5+4)+"s";
